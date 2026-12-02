@@ -8,7 +8,8 @@ import requests
 import streamlit as st
 
 
-def matriz_distancias(pts):  # ida diferente da volta
+
+def matriz_distancias(pts):  # ida diferente da volta   
     try:
         coords = ";".join(f"{lng},{lat}" for lat, lng in pts)
         r = requests.get(f"https://router.project-osrm.org/table/v1/driving/{coords}",
@@ -22,7 +23,7 @@ def matriz_distancias(pts):  # ida diferente da volta
         return [[reta(a, b) for b in pts] for a in pts]
 
 
-class Beatle:  # besouro = rota
+class Beetle:  # besouro = rota
     def __init__(self, genes, custo):
         self.genes = genes  # genoma
         self.custo = custo  # km da rota
@@ -37,13 +38,13 @@ def decodificar(genes):  # genes rota
 
 
 #######Primeiro Bloco######
-def creatBeatle(n, avaliar):  # rota aleatória
+def createBeetle(n, avaliar):  # rota aleatória
     genes = [random.random() for _ in range(n)]
-    return Beatle(genes, avaliar(genes))
+    return Beetle(genes, avaliar(genes))
 
 
 def initialPop(size, n, avaliar):  # população inicial
-    return [creatBeatle(n, avaliar) for _ in range(size)]
+    return [createBeetle(n, avaliar) for _ in range(size)]
 
 
 ########Segundo Bloco######
@@ -60,7 +61,7 @@ def roleta(population):  # sorteio proporcional
     return random.choices(population, weights=pesos, k=1)[0]
 
 
-def GemRullet(population, avaliar):  # seleção roleta
+def GenRoulette(population, avaliar):  # seleção roleta
     pai2 = roleta(population)
     pai1 = roleta(population)
     for _ in range(10):  # pais diferentes
@@ -72,7 +73,7 @@ def GemRullet(population, avaliar):  # seleção roleta
 
 def Breed(pai1, pai2, avaliar):  # cruzamento
     genes = [pai1.genes[i] if i % 2 == 0 else pai2.genes[i] for i in range(len(pai1.genes))]
-    return mutation(Beatle(genes, avaliar(genes)), avaliar)
+    return mutation(Beetle(genes, avaliar(genes)), avaliar)
 
 
 def mutation(son, avaliar):  # mutação 10%
@@ -87,7 +88,7 @@ def Generation(population, size, avaliar):  # nova geração
     fit(population)
     NewPopulation = [min(population, key=lambda b: b.custo)]  # elitismo
     while len(NewPopulation) < size:
-        NewPopulation.append(GemRullet(population, avaliar))
+        NewPopulation.append(GenRoulette(population, avaliar))
     return NewPopulation
 
 
